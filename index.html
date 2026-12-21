@@ -6,6 +6,7 @@ nav{gap:10px;flex-wrap:wrap}.lang{display:flex;padding:3px;border:1px solid #b9a
 @media(max-width:420px){nav{gap:5px}nav b{font-size:14px}#guide{font-size:12px}.lang button{padding:6px 8px}nav b:before{margin-right:4px}html[lang=en] h2{font-size:19px}html[lang=en] footer{font-size:11px}html[lang=en] footer button{font-size:12px}}
 svg{width:125px;margin:12px auto}.choice{padding:10px 12px;margin-top:9px}header{margin:20px 0}h2{margin-bottom:14px}@media(max-width:520px){svg{width:94px;margin:9px auto}header{margin:12px 0}h1{font-size:28px}.choice{padding:9px 10px;line-height:1.45}h2{font-size:19px}}
 button.mode{display:flex;width:100%;align-items:center;text-align:left;gap:14px;border:1.5px solid;border-radius:16px;padding:18px;margin:14px 0;background:#f2edff}.mode:last-of-type{background:#e8ffcb}.mode strong{font:700 20px system-ui;letter-spacing:0}.mode span{flex:1}.mode i{font-style:normal;font-size:23px}.mode:hover{box-shadow:2px 3px}.note{font-size:13px;color:#695d80;line-height:1.6;margin:12px 0}.sub{display:block;font-size:14px;margin-top:3px}.switch{color:#6333b0}.meter{gap:2px;margin-left:5px}.profile{background:#f3efff;border-radius:15px;padding:15px;margin-top:18px}.profile h3{margin:0 0 10px}.profile p{font-size:15px}.profile b{letter-spacing:0}.profile section{padding:10px 0}.profile section:last-child{padding-bottom:0}.row small{white-space:nowrap}html[lang=en] .choice{line-height:1.35}article>svg{width:110px}article>.hero svg{width:165px}footer{gap:8px;flex-wrap:wrap}h3{line-height:1.4}@media(max-height:810px){article>svg{width:78px;margin:4px auto}header{margin:10px 0}article{padding:16px}h2{font-size:18px}} 
+#report{background:#f1ecff;border-radius:15px;padding:18px;margin:6px 0 22px}#report h3{margin:0}#report p,#report label,#report li,.withdraw{font-size:14px;line-height:1.7}#report label{display:block;margin:16px 0}#report input{width:18px;height:18px;vertical-align:middle;accent-color:#6134c3}#report .primary,#report a{display:block;text-align:center;text-decoration:none;margin:14px 0 6px}#report a:not(.primary){font-size:14px;color:#523697;text-decoration:underline}#report code{display:block;word-break:break-all;user-select:all;background:white;padding:8px;border-radius:6px}#report ol{max-height:245px;overflow:auto;padding-left:24px}.withdraw input{width:100%;margin-top:10px}.withdraw button{color:#98333f}#decline{width:100%}button:disabled{cursor:wait}
 </style>
 <main><nav><b>SNS CODE</b><button id="guide"></button><div class="lang" role="group" aria-label="语言 / Language"><button lang="zh-CN" aria-pressed="true" onclick="language(false)">中文</button><button lang="en" aria-pressed="false" onclick="language(true)">English</button></div></nav><header><h1></h1><p></p></header><article aria-live="polite"></article><footer></footer></main>
 <script>
@@ -88,9 +89,9 @@ function render(){
  guide.textContent=book?tr('返回 ↩','Back ↩'):tr('类型速查 ↗','Guide ↗')
  foot.innerHTML=''
  if(book){
- box.innerHTML='<h2>'+tr('四个字母怎么读？','Your four letters')+'</h2>'+tr('每行取一个字母。细分版的 X 表示这项没有明显倾向。','One letter per section. X means no clear preference in the detailed quiz.')+dictionary().map(d=>'<section><b>'+d[0]+'</b>'+d.slice(1,4).map(x=>'<p>'+x[0]+' · '+x[2]+'</p>').join('')+(d.length>4?'<div class="note">'+tr('旧版兼容','Earlier codes')+' · '+d.slice(4).map(x=>x[0]+' '+x[2]).join(' / ')+'</div>':'')+'</section>').join('')+'<button class="primary" onclick="guide.click()">'+tr('返回','Back')+'</button>';return}
+ box.innerHTML='<h2>'+tr('四个字母怎么读？','Your four letters')+'</h2>'+tr('每行取一个字母。细分版的 X 表示这项没有明显倾向。','One letter per section. X means no clear preference in the detailed quiz.')+dictionary().map(d=>'<section><b>'+d[0]+'</b>'+d.slice(1,4).map(x=>'<p>'+x[0]+' · '+x[2]+'</p>').join('')+(d.length>4?'<div class="note">'+tr('旧版兼容','Earlier codes')+' · '+d.slice(4).map(x=>x[0]+' '+x[2]).join(' / ')+'</div>':'')+'</section>').join('')+'<button class="primary" onclick="guide.click()">'+tr('返回','Back')+'</button>'+deletePanel();wireDelete();return}
  if(!mode){
- box.innerHTML='<div class="hero">'+art(0)+'</div><h2 style="text-align:center">'+tr('想测到多细？','Pick your quiz')+'</h2>'+[12,24].map(v=>'<button class="mode" onclick="openMode('+v+')"><span><strong>'+modeName(v)+'</strong>　'+v+tr(' 题',' questions')+'<span class="sub">'+(v===12?tr('每题二选一 · 约 1 分钟','Two choices · About 1 min'):tr('五级量表＋情境选择 · 约 3–5 分钟','Five-point scales + scenarios · 3–5 min'))+'</span><span class="sub">'+(v===12?tr('获取四字母代码和 Bio','Get your code and bio'):tr('另含行为画像和双向偏好对照','Also compare what you do and what you want'))+'</span>'+(sessions[v].n?'<small>'+tr('继续','Resume')+' '+sessions[v].n+'/'+v+'</small>':'')+'</span><i>→</i></button>').join('')+'<p class="note">'+tr('仅供自我探索，未经心理测量验证。答案只保留在本页面，刷新后清空。','For reflection only. This quiz has not been psychometrically validated. Answers clear on refresh.')+'</p>';return}
+ box.innerHTML='<div class="hero">'+art(0)+'</div><h2 style="text-align:center">'+tr('想测到多细？','Pick your quiz')+'</h2>'+[12,24].map(v=>'<button class="mode" onclick="openMode('+v+')"><span><strong>'+modeName(v)+'</strong>　'+v+tr(' 题',' questions')+'<span class="sub">'+(v===12?tr('每题二选一 · 约 1 分钟','Two choices · About 1 min'):tr('五级量表＋情境选择 · 约 3–5 分钟','Five-point scales + scenarios · 3–5 min'))+'</span><span class="sub">'+(v===12?tr('获取四字母代码和 Bio','Get your code and bio'):tr('另含行为画像和双向偏好对照','Also compare what you do and what you want'))+'</span>'+(sessions[v].n?'<small>'+tr('继续','Resume')+' '+sessions[v].n+'/'+v+'</small>':'')+'</span><i>→</i></button>').join('')+'<p class="note">'+tr('答案只保留在本页面，刷新后清空。','Answers stay on this page and clear on refresh.')+'</p>';return}
  const {n,a}=sessions[mode]
  if(n===mode)return result(a)
  const id=order()[n]
@@ -113,7 +114,8 @@ function result(a){
 const data=dictionary(),s=scores(a,mode),rows=data.map((d,i)=>d.find(x=>Array.isArray(x)&&x[0]===s[i].letter)),code=s.map(x=>x.letter).join(''),bio=code+' | '+rows.map(x=>x[2]).join(' · ')
 const title=mode===24?tr('自拍情境 · ','Selfie style · ')+tr(['随手欣赏派','心动直球派','偷偷心动派','安静围观派','聊天开场派'],['The Casual Liker','The Flirt','The Secret Admirer','The Quiet Viewer','The Conversation Starter'])[a[12]]:tr('我的互动说明书','My social profile')
 const how=mode===12?tr('每项 3 题，按多数选择取字母。二选一只能概括大致方向。','The majority of three answers sets each letter. Two choices give a broad picture.'):tr('四项各有 3 道核心题，每题从低到高记 1–5 分。总分 3–7 分取低端，8–10 分记 X，11–15 分取高端。其余 8 道行为题和 4 道情境题只用于画像。昵称来自自拍题。分界是本测试的设计约定，未经常模验证。','Each trait uses three core items scored 1–5. Totals of 3–7 indicate the lower end, 8–10 give X, and 11–15 the upper end. Eight more ratings and four scenarios inform the profile only. The selfie answer gives your nickname. These cutoffs are illustrative, not validated norms.')
-box.innerHTML='<small>'+modeName(mode)+' · SNS CODE</small><div class="code">'+code+'</div><h2>'+title+'</h2><p class="bio">'+bio+'</p><button class="primary" id="copy">'+tr('复制到 Bio','Copy bio')+'</button><h3>'+tr('四项互动偏好','Four preferences')+'</h3>'+rows.map((x,i)=>'<section><b>'+data[i][0]+' · '+x[0]+'</b><p>'+x[2]+'</p>'+(mode===24?'<div class="note">'+tr('得分','Score')+' '+(s[i].sum+3)+'/15</div>':'')+'</section>').join('')+'<details><summary>'+tr('怎么算的？','How is this scored?')+'</summary>'+how+'</details>'+(mode===24?profile(a):'')+'<h3>'+tr('和朋友对一下暗号','Compare with a friend')+'</h3><form class="row"><input aria-label="'+tr('朋友的四字母代码','Friend’s four-letter code')+'" placeholder="'+tr('例如 FQRP','e.g. FQRP')+'" maxlength="4" required><button class="compare">'+tr('看看误会点','Compare')+'</button></form><div id="tips" aria-live="polite"></div><p class="note">'+tr('趣味自测，不能据此判断别人喜欢谁。','Just for fun. A code can’t tell you who likes whom.')+'</p><button class="primary" onclick="openMode(0)">'+tr('返回版本选择','Choose a quiz')+'</button>'
+box.innerHTML='<small>'+modeName(mode)+' · SNS CODE</small><div class="code">'+code+'</div><h2>'+title+'</h2><p class="bio">'+bio+'</p><button class="primary" id="copy">'+tr('复制到 Bio','Copy bio')+'</button>'+micro(s)+'<div id="report"></div><h3>'+tr('四项互动偏好','Four preferences')+'</h3>'+rows.map((x,i)=>'<section><b>'+data[i][0]+' · '+x[0]+'</b><p>'+x[2]+'</p>'+(mode===24?'<div class="note">'+tr('得分','Score')+' '+(s[i].sum+3)+'/15</div>':'')+'</section>').join('')+'<details><summary>'+tr('怎么算的？','How is this scored?')+'</summary>'+how+'</details>'+(mode===24?profile(a):'')+'<h3>'+tr('和朋友对一下暗号','Compare with a friend')+'</h3><form class="row"><input aria-label="'+tr('朋友的四字母代码','Friend’s four-letter code')+'" placeholder="'+tr('例如 FQRP','e.g. FQRP')+'" maxlength="4" required><button class="compare">'+tr('看看误会点','Compare')+'</button></form><div id="tips" aria-live="polite"></div><p class="note">'+tr('趣味自测，不能据此判断别人喜欢谁。','Just for fun. A code can’t tell you who likes whom.')+'</p><button class="primary" onclick="openMode(0)">'+tr('返回版本选择','Choose a quiz')+'</button>'
+offer(a,code)
 box.querySelector('#copy').onclick=async e=>{let btn=e.currentTarget;try{await navigator.clipboard.writeText(bio);btn.textContent=tr('已复制 ✓','Copied ✓')}catch{let r=document.createRange();r.selectNodeContents(box.querySelector('.bio'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent=tr('请长按上方文字复制','Press and hold the bio to copy')}}
 const input=box.querySelector('input'),t=box.querySelector('#tips')
 input.value=friend
@@ -130,6 +132,153 @@ function compare(){
 box.querySelector('form').onsubmit=e=>{e.preventDefault();compared=true;compare();t.scrollIntoView({block:'nearest'})}
 if(compared)compare()
 foot.innerHTML='<button onclick="back()">← '+tr('修改答案','Edit answers')+'</button><button onclick="restart()">'+tr('重新测试','Start over')+' ↻</button>'
+}
+
+const readings=[["随手一赞，轻松来往","你很少靠点赞示好，也不太会从别人点没点赞推断亲疏。遇到一个习惯用心形试探的人，你们可能各自在等对方发出更明显的邀请。","对想认识的人，把其中一次点赞换成具体的提问，比如「这家店周末也安静吗？」","Easygoing likes","You seldom signal attraction with likes or read them as clues. Someone flirting through hearts could be waiting for a response you have no idea they expect.","Turn one like into a specific question, such as “Is that café quiet on weekends too?”"],["发得轻，读得细","你发出的赞通常没有示好的任务。收回来的赞，你有时会放进前后几次互动里一起看。你对同一个动作可以有两套读法。","下次注意到一个例外，先想想除了关系变化，还有哪件事可能解释它。","A second look","Your own likes rarely carry a romantic hint. For a like you receive, the surrounding conversation can matter. Giving and receiving may follow different rules.","When a reaction stands out, name one explanation unrelated to the relationship before acting."],["心意藏在别处","你不常用赞表达好感，却容易从对方点赞的变化读到关系信号。最容易卡住的时刻，是你在等 TA 多给一点线索，而自己的线索又很少。","如果你想靠近，可以发一句「这首歌我也在听」。给对方一个能接下去的话题。","A quiet sender, an attentive reader","You seldom flirt through likes, yet changes in someone else’s likes can feel significant. You may wait for clearer signals while giving few of your own.","If you want to connect, try “I’ve had that song on repeat too.” Give them something they can reply to."],["偶尔留个暗号","你有时借点赞示好，却不习惯按这套规则解读别人。即使你特意挑了一条动态，收赞的人也未必知道你选得有多认真。","如果你在意对方能否读懂，可以补上一句你为什么喜欢这条。","An occasional hint","You sometimes use a like to signal interest but rarely read one that way. The recipient may have no idea you chose that particular post carefully.","If you want the hint to land, add a line about what caught your eye."],["要看是哪一条","发出和收到的赞都落在中间区间。可能是你在不同情境下有不同答案，也可能你对这些情境都拿不准。看下一页的逐题记录，哪一种更像你？","想一个具体的人，比较你给 TA 的自拍和风景照点赞时，想表达的东西是否一样。","Context matters","Both scores fall in the middle. You may respond differently across situations or feel undecided throughout. Your item responses on the next page help tell those apart.","Think of one person. Would liking their selfie mean the same thing to you as liking their landscape photo?"],["很会注意例外","你未必总用赞示好，但比较会留意别人打破惯例的动作。比如从不点赞的人突然出现，你可能比收到十个常规点赞更在意。","把「这次和平时不同」与「TA 想靠近」分开，看看接下来有没有主动交流。","An eye for exceptions","You sometimes send hints and often notice departures from someone’s usual pattern. A rare like may catch your eye more than ten routine ones.","Separate “this is unusual” from “they want to get closer.” Look for a conversation that follows."],["主动表达，少做推断","你会有意识地送出一颗心，却很少根据对方有没有回赞判断关系。你的表达可以很主动，也给对方留出了不回应的空间。","如果你的目标是约见面，别让一个赞承担全部任务。试试提出一个具体时间。","An expressive sender","You intentionally send hearts and rarely use a returned like to judge the relationship. That gives the other person room to respond in their own way.","If you want to meet up, follow the like with an invitation that includes a day."],["先亮灯，再观察","你喜欢用点赞给对方一个开口的机会，读回来的信号时却可能更看情境。对方如果也只回一个赞，对话就可能停在互相注意的阶段。","沿着动态里一个具体细节发问，让对方有机会说出自己的意思。","An open invitation","You often use likes to open a door. What comes back can be harder to read. Two exchanged hearts may leave you both waiting for the conversation to start.","Ask about one detail in the post so they can say what they meant."],["把心当作对话","你既会用赞示好，也容易把对方的赞读成回应。双方习惯相似时，这种默契很省力。遇到见谁都点赞的人，你可能会高估一个赞的分量。","如果你开始数互赞次数，换一个问题「除了点赞，我们有主动找过彼此吗？」","Hearts as conversation","You often send and read likes as signals. This can feel effortless with someone who shares the habit. A generous liker may mean less by each heart than you expect.","If you start counting likes, ask instead “Have we reached out to each other in words?”"],["给当下留白","闲聊晚回通常可以接受，旧帖也更希望保留距离。新朋友如果想靠翻旧动态弥补聊天的空档，你可能会觉得节奏突然加快了。","「不用急着回。以前的事我喜欢熟一点再聊。」","Room to take your time","You give casual messages time and prefer distance around old posts. A new friend catching up on your archive between chats may move faster than you like.","“No rush to reply. I like to save old stories until we know each other better.”"],["慢慢聊，分开看","你能等回复，对旧帖的接受度却不一定相同。看照片、留下赞、问起往事，这三件事对你可能有不同的分量。","「消息晚点回就好。要聊以前的事，可以先问我一句。」","An unhurried pace","You can wait for a reply. Browsing a photo, leaving a like and asking about an old memory may carry very different weight for you.","“Reply whenever. Please check with me before bringing up something personal.”"],["欢迎翻阅，不催回复","你愿意让人通过旧动态认识你，也不急着让对方即时接话。别人可能把你的从容误读成没兴趣，尤其是在刚认识的时候。","「我喜欢慢慢聊。你翻到有意思的旧照片，也可以发给我看。」","An open archive","You welcome curiosity about old posts and can wait for a reply. Early on, someone may mistake that easy pace for lack of interest.","“I like unhurried conversations. If an old photo catches your eye, tell me about it.”"],["先熟悉，再回头","你对回复节奏的要求居中，旧帖边界却比较明确。及时回一句和愿意谈过去，是两种不同的许可。","「现在的事可以随时聊，那段经历等我准备好了再说。」","Present first","Your need for an acknowledgment is moderate, while old posts feel more private. Replying warmly today does not automatically invite questions about yesterday.","“Happy to chat about today. I’ll bring up that chapter when I’m ready.”"],["先问一句最稳妥","两项都在中间区间。你可能很看当时的情境，也可能没有特别强的偏好。先说清这一条消息急不急，比给自己定一条永久规则更有用。","「这条不急。对了，你想聊的是哪一条旧动态？」","Check the context","Both scores are in the middle. Your needs may vary, or neither preference may be strong. Saying what matters for this message can help more than a permanent rule.","“This can wait. By the way, which old post did you have in mind?”"],["敞开主页，按需回应","你对别人翻看过去比较自在。要不要先回一句，则可能随谈话内容变化。新朋友不一定猜得到你今天想分享，还是只想留个记录。","「旧帖可以聊。今天这条我挺想听听你的看法。」","Open to old stories","You are comfortable with people looking back. Your preference for a quick reply may vary. Friends may not know which posts invite conversation today.","“Old posts are fine. I’d especially love your take on this one.”"],["现在请接住，过去慢慢说","你看重对方及时表示收到，同时希望保留旧帖边界。一个人秒赞了你三年前的照片，却没回刚发的消息，可能完全错过了你的需求。","「先回个收到就好。以前的事等我自己提吧。」","Here for the present","You value prompt acknowledgment and prefer privacy around old posts. Someone liking a three-year-old photo while leaving today’s message unanswered may miss what you want.","“A quick ‘got it’ helps. I’d like to bring up my past myself.”"],["想先听见回声","你比较想知道消息有没有被接住，对旧帖则保留弹性。对方可能把你对即时回应的重视误解为愿意随时深入聊天。","「先回个表情我就知道了。那条旧动态的事，我们改天再说。」","A small sign matters","A quick acknowledgment matters to you. Your comfort with old posts is less clear-cut. Someone may mistake a request for a reply for an invitation to go deeper immediately.","“An emoji is enough for now. Let’s talk about that old post another day.”"],["愿意被看见，也盼回应","你通常欢迎别人了解自己的过去，也喜欢当下的消息有个回音。你愿意给出的开放程度，对方未必同样习惯。","「我很欢迎你聊我的旧帖。你的呢，哪些方便聊？」","An open exchange","You usually welcome curiosity about your past and like a sign that today’s message landed. A friend may prefer a different level of openness.","“I’m happy to talk about my old posts. Are there any of yours you’d like to share?”"]]
+function reading(s){
+ return [s[0].index*3+s[2].index,9+s[1].index*3+s[3].index].map(i=>readings[i].slice(en?3:0,en?6:3))
+}
+function pagesFor(a){
+const s=scores(a,mode),code=s.map(x=>x.letter).join(''),d=dictionary(),[likes,pace]=reading(s)
+const ans=i=>choices(i)[a[i]],detail=mode===24
+const topics=tr(['自拍','搞笑视频','连续漏赞','浏览旅行照','连续点赞','明天才能聊','罕见的赞','旧照被赞','咖啡店','语音消息','只赞合照','提起低谷'],['Selfie','Funny clip','Skipped likes','Browsing photos','Several likes','Chat tomorrow','Rare like','Old photo like','Café','Voice note','Group shots only','A hard memory'])
+const strategy=tr([
+'选一条重要消息，先约好什么时候再聊。看彼此是否更容易放下手机。','这个星期找一条你想被及时看见的消息，明确写出希望什么时候有回音。','试着约定一个表示「我看到了，稍后聊」的表情。它只确认收到，不承诺马上解决。'
+],['Agree on a time to come back to one important message. Does it make it easier to put your phone down?','For one message that matters this week, say when you would like to hear back.','Agree on an emoji that means “I saw this and will come back to it.” It need not mean a solution is ready.'])[s[1].index]
+const check=tr(['至于旧帖，可以先说哪段经历不想再提。','再试着把旧帖划为可看、可赞、可聊三类。','即使自己欢迎考古，也先问问朋友的界限。'],['Name a past topic you prefer to leave alone.','Sort old posts into three groups: fine to browse, like or discuss.','Even if your archive is open, ask about a friend’s limits first.'])[s[3].index]
+const finding=i=>d[i].slice(1).find(v=>v[0]===s[i].letter)[2]
+const field=i=>{
+let ids=[i,i+4,i+8],v=ids.map(id=>a[id]),foot=detail?(Math.max(...v)-Math.min(...v)>=3?tr('不同场景相差至少三级，建议分别说明。','A gap of at least three steps. Describe these situations separately.'):s[i].index===1?tr('总分居中，不能据此判断你为什么犹豫。','A middle score leaves the reason open.'):tr('看看这三次选择里，哪一次最能代表平时的你。','Which answer best reflects an ordinary day?')):(v.every(x=>x===v[0])?tr('三次选择方向一致。','All three answers point the same way.'):tr('三次中有一次例外，值得单独说说。','One choice differs from the other two. It deserves its own conversation.'))
+return [s[i].letter+'   '+d[i][0]+'    /    '+finding(i),ids.map(j=>topics[j]+' · '+ans(j)).join('   /   '),foot]}
+let pages=[
+[code,tr('我的线上互动说明书','My social media field guide'),[[likes[0],likes[1]],[pace[0],pace[1]],[tr('可以写在 Bio 里','A bio to borrow'),[0,1,2,3].map(finding).join('  ·  ')],[tr('这周的小实验','A small experiment'),strategy+' '+check],[tr('先读这一句','Before you read'),tr('这是一张自述偏好快照。四个字母概括这次选择，不能判断你或别人是否喜欢谁，也不能用于诊断或配对。','This is a snapshot of your stated preferences. The letters cannot establish attraction, diagnose a condition or predict compatibility.')]]],
+[tr('一颗心，两种读法','The signals in a like'),tr('你发出的意思，和你读到的意思  /  [1]','What you send and what you read  /  [1]'),[field(0),field(2),[tr('试一次','Try this'),likes[2]],[tr('值得分开想的两件事','Two different questions'),tr('一键反应可以是在回应内容，也可以是在维系关系。回想最近一次被点赞，分别写下「我看见了什么」和「我据此推测了什么」。这两句之间，哪些能向对方核实？','A single click can respond to a post or maintain a relationship. Recall one recent like. Write down what you saw, then what you inferred. Which part could you check with the other person?')]]],
+[tr('回复与边界','Replies and boundaries'),tr('什么时候接话，哪些往事可以聊  /  [2–4]','Timing, attention and privacy  /  [2–4]'),[field(1),field(3),[tr('一句可以借用的话','A line to borrow'),pace[2]],[tr('在线、能聊、愿意倾听','Online, available, attentive'),tr('在线状态未必能说明对方此刻有空。被理解的感受还涉及对方有没有听懂、重视你的经历。下次分享重要的事情，试着明确你更需要一句收到，还是一段完整的聊天。','Online status is a weak clue to attention. Feeling heard also involves understanding, validation and care. Next time you share something important, say whether you need an acknowledgment now or a longer conversation later.')]]]]
+if(detail){
+const pairs=[[16,5,'先回一句','A quick acknowledgment'],[17,7,'给旧照点赞','Old photo likes'],[18,19,'公开夸赞','Public compliments'],[20,21,'再开话题','A follow-up message'],[22,23,'公开标记','Tagging']]
+pages.push([tr('换个位置看','Both sides of the chat'),tr('左边是我怎么做，右边是我对收到同类互动的态度。','First, what I might do. Then, what I welcome or value.'),pairs.map(([i,j,z,e],k)=>[tr(z,e),tr('发出','Giving')+' · '+ans(i)+'     /     '+tr('收到','Receiving')+' · '+ans(j),tr(['先说清楚需要回音的时间，避免把等待当作测试。','自己愿意点赞时，先确认对方是否也愿意被翻旧帖。','公开的赞美和私下的认可，可以分开征询偏好。','如果再发一条，可以写「上一条不急，这个也想给你看」。','公开标记会改变可见范围，先问对方是否愿意。'],['Tell them when you need a reply instead of testing them by waiting.','Someone else may prefer you to ask before liking an old photo.','Ask whether praise feels better in public or in private.','Try “No rush on the last message. Just wanted to share this too.”','Tags can change the audience. Check before tagging someone.'])[k]])])
+const notes=tr(['你的赞可能只在夸照片。若对方多想，补一句具体夸的是什么。','你想让对方看到好感。一个赞很容易被当成礼貌，可以再分享一个共同话题。','你想藏住心意，所以没有留下互动。旁人只能看见沉默。想保留空间时不用解释，想靠近时可以从一首歌聊起。','少点赞是你惯常的使用方式，熟人不一定知道这一点。','你选择直接聊天。给对方一个容易接住的问题，也留出晚回的空间。'],['Your like may simply praise the photo. Say what you liked if the signal feels unclear.','You wanted to send a hint. A like may look like politeness, so a shared topic could help.','You chose silence to keep a feeling private. Others only see the silence. You owe no explanation. If you want contact, a shared song could be an opening.','You rarely interact. A new friend might not know this is your baseline.','You went straight to words. An easy question leaves room for a reply later.'])
+pages.push([tr('那些没说出口的理由','The reasons underneath'),tr('这些是你选的情境，不计入四字母评分。','These scenarios do not affect your four letters.'),[12,13,14,15].map((j,i)=>[tr(['喜欢的人发自拍','私信的起点','隔了半天才回','翻看旧动态'][i],['A crush’s selfie','Starting a DM','A delayed reply','Looking back'][i]),ans(j),[notes[a[12]],tr('下次想开口时，把希望对方回应的那件事放在第一句。','When you want to talk, open with the one thing you want a reply about.'),tr('想想朋友能否只凭时间猜到这个原因。你也可以给别人同样的解释空间。','Could a friend infer that reason from the delay alone? Leave them the same room for uncertainty.'),tr('可见范围和愿意聊的范围可能不同。问「方便聊这个吗」能给对方选择。','A visible post may still feel personal. Asking “Is this okay to talk about?” gives them a choice.')][i]] )])
+}
+pages.push([tr('怎么读这份报告','Reading this report'),tr('方法与参考研究  /  SNS CODE  3.1','Method and references  /  SNS CODE  3.1'),[
+[tr('计分说明','Scoring'),detail?tr('每项三题，各记 1–5 分。3–7 为低段，8–10 为中段 X，11–15 为高段。四项原始分依次为 ','Three items per trait, scored 1–5. Low 3–7, middle X 8–10, high 11–15. Your totals in order are ')+s.map(x=>x.sum+3).join(' / '):tr('每项三题，按多数方向取字母。两次和三次选同一方向都可得到同一字母，不能由字母推断偏好强度。','Three items per trait, majority rule. Two and three matching answers yield the same letter. The code does not measure intensity.')],
+[tr('解释范围','Limits'),tr('分界由项目设计者设定，未经信效度检验。以下研究提供解释视角，没有验证本问卷或任何类型。报告由答题规则生成，与 MBTI 无隶属关系。','Our cutoffs are design choices. Reliability and validity have not been established. The studies below inform the commentary, not the types. This rule-based report has no affiliation with MBTI.')],
+['[1]  Hayes, Carr & Wohn (2016)','One Click, Many Meanings  ·  doi:10.1080/08838151.2015.1127248'],
+['[2]  Pielot et al. (2014)','Didn’t you see my message?  ·  doi:10.1145/2556288.2556973'],
+['[3]  Arican-Dinc & Gable (2023)','Responsiveness in romantic partners’ interactions  ·  doi:10.1016/j.copsyc.2023.101652'],
+['[4]  Marwick & boyd (2014)','Networked privacy: How teenagers negotiate context in social media  ·  doi:10.1177/1461444814543995']]])
+return pages
+}
+function makePDF(pages){
+ const c=document.createElement('canvas');c.width=1240;c.height=1754
+ const g=c.getContext('2d'),purple='#623eab',ink='#271e40',font='system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif'
+ const files=pages.map(([title,subtitle,blocks],idx)=>{
+ function draw(scale,paint){
+ let y=88*scale
+ const text=(line,size,bold=false,color=ink,width=1060)=>{
+ size=Math.round(size*scale)
+ g.font=(bold?'700 ':'400 ')+size+'px '+font;g.fillStyle=color
+ let buf=''
+ const emit=()=>{if(paint)g.fillText(buf.trim(),90,y);y+=Math.ceil(size*1.48);buf=''}
+ for(const x of line.match(/[a-zA-Z0-9’.,:;/?-]+\s*|./gu)||[]){if(buf&&g.measureText(buf+x).width>width)emit();buf+=x}
+ if(buf)emit()
+ }
+ if(paint){
+ g.fillStyle='#faf8ff';g.fillRect(0,0,c.width,c.height)
+ g.fillStyle='#eae3ff';g.fillRect(0,0,1240,310*scale)
+ g.fillStyle='#c8f596';g.fillRect(90,33*scale,72,10)
+ }
+ text('SNS CODE    /    '+modeName(mode)+'    +    '+pages[0][0],25,true,purple)
+ y=187*scale;text(title,idx===0?76:54,true);y=266*scale;text(subtitle,28,false,purple)
+ y+=90*scale
+ for(const [heading,body,extra] of blocks){
+ if(paint){g.fillStyle='#d4cae7';g.fillRect(90,y-40*scale,1060,2)}
+ text(heading,32,true,purple);y+=5;text(body,31)
+ if(extra){y+=6;text(extra,28,false,'#554768')}
+ y+=62*scale
+ }
+ return y-45*scale
+ }
+ let scale=1.07
+ while(draw(scale,false)>1620&&scale>.50)scale-=.025
+ const end=draw(scale,true)
+ if(end>1630)throw Error('layout')
+ g.fillStyle=ink;g.font='600 24px '+font;g.fillText('SNS CODE    /    eden5511.github.io/sns-code/',90,1680);g.fillText((idx+1)+'  /  '+pages.length,1050,1680)
+ return Uint8Array.from(atob(c.toDataURL('image/jpeg',.93).split(',')[1]),x=>x.charCodeAt(0))
+ })
+ c.width=c.height=1
+ const bytes=[],offset=[0],enc=new TextEncoder();let len=0
+ function add(s){let part=typeof s==='string'?enc.encode(s):s;bytes.push(part);len+=part.length}
+ function obj(id,...items){offset[id]=len;add(id+' 0 obj\n');items.forEach(add);add('\nendobj\n')}
+ add('%PDF-1.4\n')
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>')
+ obj(2,'<< /Type /Pages /Count '+files.length+' /Kids ['+files.map((_,j)=>(3+j*3)+' 0 R').join(' ')+'] >>')
+ files.forEach((raw,j)=>{
+ const k=3+3*j,op='q 595 0 0 842 0 0 cm /Im Do Q'
+ obj(k,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(k+1)+' 0 R >> >> /Contents '+(k+2)+' 0 R >>')
+ obj(k+1,'<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+raw.length+' >>\nstream\n',raw,'\nendstream')
+ obj(k+2,'<< /Length '+op.length+' >>\nstream\n'+op+'\nendstream')
+ })
+ const start=len;add('xref\n0 '+offset.length+'\n0000000000 65535 f \n');offset.slice(1).forEach(n=>add(String(n).padStart(10,'0')+' 00000 n \n'))
+ add('trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
+ return new Blob(bytes,{type:'application/pdf'})
+}
+const api='https://sns-code-eden26.aqua-crown-7710.chatgpt.site/api/'
+async function send(path,data){
+ const r=await fetch(api+path,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)})
+ if(!r.ok||!(await r.json()).ok)throw Error('Request failed')
+}
+const receipts=new Map()
+let busy=false
+function lock(active){busy=active;document.querySelectorAll('button').forEach(x=>x.disabled=active)}
+function deletePanel(){
+ return '<details class="withdraw"><summary>'+tr('删除已上传的答卷','Delete an uploaded response')+'</summary><form id="withdraw"><label>'+tr('输入保存的删除码。删除后本地 PDF 仍可用。','Enter the deletion code you saved. Your downloaded PDF stays on your device.')+'<input required autocomplete="off" maxlength="32" pattern="[a-fA-F0-9]{32}"></label><button type="submit">'+tr('确认删除答卷','Permanently delete response')+'</button><p role="status"></p></form></details>'
+}
+function wireDelete(){
+ const f=document.getElementById('withdraw')
+ f.onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ const token=f.querySelector('input').value.trim().toLowerCase(),p=f.querySelector('p')
+ lock(true)
+ try{await send('withdraw',{token})
+ for(const [k,r] of receipts)if(r.token===token){receipts.delete(k);if(r.url)URL.revokeObjectURL(r.url)}
+ f.reset();p.textContent=tr('已从在线答卷库删除。','Deleted from the response database.')
+ }catch{p.textContent=tr('未能确认删除。请检查删除码、网络，或确认是否已删除。','Could not confirm deletion. Check your code or connection. It may already be deleted.')}
+ finally{lock(false)}
+ }
+}
+function micro(s){
+ const [x,y]=reading(s)
+ return '<section><small>'+tr('微解析','QUICK READ')+'</small><h3>'+x[0]+' · '+y[0]+'</h3><p>'+x[1]+'</p><p>'+y[1]+'</p></section>'
+}
+function offer(a,code){
+ const host=document.getElementById('report'),key=mode+'-'+a.join('')
+ const count=mode===12?4:6
+ let r=receipts.get(key)
+ const intro='<h3>'+tr('详细解析 · ','Full report · ')+count+tr(' 页 PDF',' pages')+'</h3><p>'+tr('查看逐题差异、可能的误会、可借用的表达和研究出处。','Explore answer patterns, possible misunderstandings, conversation starters and research sources.')+'</p>'
+ function receipt(){return '<p>'+tr('请另存删除码。刷新后无法找回，可在「类型速查」底部删除答卷。','Save your deletion code now. It cannot be recovered after refresh. Use it at the bottom of Guide.')+'</p><code>'+r.token+'</code>'}
+ function show(){
+ host.innerHTML=intro+'<p>'+tr('答卷已收到。报告在本机生成。','Response received. Your report is generated on this device.')+'</p>'+receipt()+'<div id="file"></div>'
+ let file=document.getElementById('file')
+ try{
+ if(r.url)URL.revokeObjectURL(r.url)
+ r.url=URL.createObjectURL(makePDF(pagesFor(a)))
+ file.innerHTML='<a class="primary" download="SNS-Code-'+code+'-'+mode+'-'+(en?'EN':'ZH')+'.pdf" href="'+r.url+'">'+tr('下载 PDF 报告','Download PDF')+'</a><a target="_blank" rel="noopener" href="'+r.url+'">'+tr('打开预览 · 手机可用分享菜单保存','Preview · Save via the share menu')+'</a>'
+ }catch{file.innerHTML='<button type="button">'+tr('生成失败，点此重试（不再上传）','Retry PDF without uploading again')+'</button>';file.querySelector('button').onclick=show}
+ }
+ if(r?.ok)return show()
+ host.innerHTML=intro+'<p>'+tr('简析和 Bio 无需提交。仅在你勾选并提交后，项目作者 eden5511 才会收到本次逐题选择、版本、语言、四字母代码、提交日期和同意版本，用于分析题目、改进测试。提交成功后在本机生成报告。','You can keep the free summary and bio without submitting. Only if you opt in, creator eden5511 receives your answers, quiz version, language, code, date and consent version to evaluate and improve the quiz. The PDF is created on your device after submission.')+'</p><details><summary>'+tr('存储、删除与答题明细','Storage, deletion and answer preview')+'</summary><p>'+tr('提交至 ChatGPT Sites 托管的 Cloudflare D1 数据库。答卷表不记录姓名、账号、IP 或朋友的代码。托管服务可能处理网络日志。超过 90 天的答卷在下一次有效提交时清理。可用删除码提前删除在线答卷，已汇总的统计不受影响。','Stored in Cloudflare D1 via ChatGPT Sites. The response table excludes names, accounts, IP addresses and friend codes. Hosting providers may process request logs. Records older than 90 days are purged at the next valid submission. A deletion code removes the online response, not prior aggregate statistics.')+'</p><ol>'+order().map(i=>'<li>'+local(q[i])+'<br><b>'+choices(i)[a[i]]+'</b></li>').join('')+'</ol></details><form id="opt"><label><input type="checkbox" required> '+tr('我自愿将这份答卷提交给作者用于上述分析，了解刷新不会删除已上传的数据。','I agree to submit these answers for the analysis above. Refreshing does not delete submitted data.')+'</label><button class="primary" type="submit">'+tr('提交答卷，生成 PDF','Submit answers & generate PDF')+'</button><button type="button" id="decline">'+tr('不提交，只看简析','Keep my answers local')+'</button><div role="status"></div></form>'
+ const opt=document.getElementById('opt')
+ document.getElementById('decline').onclick=()=>{host.innerHTML='<button type="button">'+tr('了解详细报告','About the full report')+'</button>';host.querySelector('button').onclick=()=>offer(a,code)}
+ opt.onsubmit=async e=>{
+ e.preventDefault();if(busy||!opt.querySelector('input').checked)return
+ if(!r){r={token:crypto.randomUUID().replaceAll('-','')};receipts.set(key,r)}
+ const status=opt.querySelector('[role=status]')
+ lock(true);status.textContent=tr('正在提交…','Submitting…')
+ try{await send('submit',{token:r.token,lang:en?'en':'zh',mode,consent:'sns-v3.1',answers:order().map(i=>a[i])});r.ok=true;show()}
+ catch{status.innerHTML=tr('未确认提交，请检查网络后重试。若已写入，可用以下删除码移除。','No confirmation. Check your connection and retry. If stored, use this code to delete.')+'<code>'+r.token+'</code>'}
+ finally{lock(false)}
+ }
 }
 
 render()
