@@ -4,25 +4,13 @@
 
 nav{gap:10px;flex-wrap:wrap}.lang{display:flex;padding:3px;border:1px solid #b9addc;border-radius:20px;background:#fff9}.lang button{font-size:13px;padding:5px 11px;border-radius:16px;line-height:1.5}.lang [aria-pressed=true]{background:#35295a;color:white}#guide{margin-left:auto}html[lang=en] section b{letter-spacing:0}html[lang=en] h2{font-size:21px}.row{gap:8px}form input{flex:1}form button{white-space:nowrap}summary{font-weight:600}button{touch-action:manipulation}
 @media(max-width:420px){nav{gap:5px}nav b{font-size:14px}#guide{font-size:12px}.lang button{padding:6px 8px}nav b:before{margin-right:4px}html[lang=en] h2{font-size:19px}html[lang=en] footer{font-size:11px}html[lang=en] footer button{font-size:12px}}
+svg{width:125px;margin:12px auto}.choice{padding:10px 12px;margin-top:9px}header{margin:20px 0}h2{margin-bottom:14px}@media(max-width:520px){svg{width:94px;margin:9px auto}header{margin:12px 0}h1{font-size:28px}.choice{padding:9px 10px;line-height:1.45}h2{font-size:19px}}
 </style>
 <main><nav><b>SNS CODE</b><button id="guide"></button><div class="lang" role="group" aria-label="语言 / Language"><button lang="zh-CN" aria-pressed="true" onclick="language(false)">中文</button><button lang="en" aria-pressed="false" onclick="language(true)">English</button></div></nav><header><h1></h1><p></p></header><article aria-live="polite"></article><footer></footer></main>
 <script>
-const qs=[
-[0,'你给刚认识的人发的自拍 Story 点了颗心。你的潜台词更接近？','这张拍得好看，就想夸一下。','希望 TA 注意到，我对 TA 有点意思。'],
-[1,'朋友中午发来一条好笑的视频，你晚上才回。你会觉得？','挺正常，闲下来再一起看。','有点晚了，下次看到先回个表情。',1],
-[2,'一个平时逢发必赞的人，最近连续三次没给你点赞。','会琢磨一下，我们最近是不是疏远了？','可能没刷到，我不会往关系上想。',1],
-[3,'刚互关的人给你三年前的旅行照点了赞。你第一反应是？','居然翻到了这里！可以聊聊那趟旅行。','有点被打量的感觉，想把旧照藏起来。'],
-[0,'你喜欢一个人，想让 TA 隐约察觉。连续给几条 Story 点个赞，对你来说够明显吗？','挺明显的，这是我主动靠近的方式。','完全看不出来，我给普通朋友也这么点。',1],
-[1,'你发了句「今天碰到一件超离谱的事」，对方还在发动态，没回你。','希望 TA 先接一句，晚点再聊也行。','发动态和聊天是两种精力，明天回也行。'],
-[2,'有人从来不点赞，却突然给你一条很日常的动态点了赞。','大概刚好喜欢这条内容。','我会记住这次例外，猜 TA 是不是想靠近。'],
-[3,'第一次见面，对方聊起你两年前发过的一段低谷经历。','即使公开发过，我也希望由我先提。','只要语气友善，我很欢迎 TA 来了解我。',1],
-[0,'普通朋友发了一条配着情歌的夜景 Story，你很喜欢这张图。','直接点个赞，图好看就值得一个赞。','会犹豫，我一般把这种心留给有好感的人。'],
-[1,'没有急事，也没约时间。朋友隔了一天接着昨天的话题聊，你更认同？','聊天可以随时续上，没必要交代。','如果会隔这么久，提前说声忙会更舒服。',1],
-[2,'你发现某个人每次都给合照点赞，唯独跳过你的单人照。','我会在意这种规律，猜 TA 是不是刻意避嫌。','我不会用点赞记录判断 TA 对我的态度。',1],
-[3,'新朋友想从你的第一条公开动态开始补课，问你介不介意。','欢迎逛逛，遇到有趣的还可以留言。','更喜欢从最近聊起，旧动态就留在过去吧。']
-]
+const qs=[[0,"喜欢的人发了一条很好看的自拍 Story，你会怎么做？","照常点，换成朋友发我也会点。","点！希望 TA 看见我的名字，懂我的意思。","越喜欢越不敢点，怕 TA 发现我喜欢 TA。","看完划走，我本来就很少给谁点赞。","不点心，直接回一句，想和 TA 聊起来。"],[1,"你给朋友发了条搞笑视频，多久收到回复最舒服？","什么时候有空什么时候回，隔天也行。","看到就回个表情，我就很开心。","等有空认真看完再聊，比秒回更好。","这种不用回，约时间的消息才希望快点回。"],[2,"平时逢发必赞的人，最近连续三次没给你点赞。你会？","会想，我们最近是不是疏远了？","可能没刷到，没什么好想的。","有点失落，但不会因此判断关系变了。","看是谁。要是我在意的人，我才会琢磨。"],[3,"刚互关的人给你三年前的旅行照点了赞。第一反应是？","居然翻到了这里！可以聊聊那趟旅行。","有点被打量的感觉，想把旧照藏起来。","看没关系，留下点赞提醒有点尴尬。","旅行照没关系，换成私人往事就介意了。"],[0,"喜欢的人连发好几条 Story，其中一条是你也爱听的歌。你会？","回一句「你也听这首？」刚好有话题。","特意点这一条，让 TA 知道我们有共同爱好。","自己去听歌，和往常一样不互动。","喜欢哪条点哪条，没想过要暗示什么。","想点又忍住了，怕显得自己一直在关注 TA。"],[1,"你发了句「今天碰到一件超离谱的事」，对方还在发动态，没回你。","希望 TA 先接一句，晚点再聊也行。","发动态和聊天是两种精力，明天回也行。","想等 TA 有空听我从头讲完。","看事情大小，真需要人陪时我会明说。"],[2,"有人几乎从不点赞，却突然给你的日常动态点了赞。","大概刚好喜欢这条内容。","我会猜 TA 是不是想靠近。","会开心一下，至于什么意思就不猜了。","如果是喜欢的人，我可能会反复看那条通知。"],[3,"第一次见面，对方聊起你两年前发过的一段低谷经历。","不太舒服，希望新朋友别翻那么远。","只要语气友善，我欢迎 TA 来了解我。","聊以前的爱好可以，这类私事希望由我先提。","看过也没关系，但不必告诉我翻过旧帖。"],[0,"朋友打趣「看你给谁点赞，就知道你喜欢谁」。你觉得？","恰恰相反，喜欢的人我反而刻意避开。","看不出来，我的点赞记录几乎是空的。","得看我找谁聊天，点赞记录没什么用。","看得出我喜欢什么内容，猜不出我喜欢谁。","还真有可能，我会特意给喜欢的人点赞。"],[1,"朋友隔了一天才接着昨天的话题聊。哪句最像你？","随时都能续上，不用解释。","闲聊无所谓，涉及安排就别让我干等。","提前说声忙，我会更舒服。","只要有认真接住我的话，等一天值得。"],[2,"有人总给合照点赞，唯独跳过你的单人照。","会猜 TA 是不是刻意避嫌。","我一般不会留意这种规律。","看我们是什么关系，有点暧昧才会多想。","会有点在意，但不会替 TA 下结论。"],[3,"新朋友想从你的第一条公开动态开始补课，你会说？","欢迎逛逛，遇到有趣的还可以留言。","可以看，别一路点赞提醒我就好。","更喜欢从最近聊起，旧动态就留在过去吧。","可以从兴趣爱好聊起，有些往事先问问我。"]],keys=["LFHND","SQBT","RCMK","OPVA","DFNLH","QSBT","CRMK","POAV","HNDLF","STQB","RCKM","OVPA"]
 const dims=[
-['我的 Story 点赞',['L','Like · 欣赏','点赞是夸内容','我给 Story 点个赞，通常是觉得这条好看。'],['F','Flirt · 示好','点赞常带好感','我给 Story 点个赞，常常是想让你注意到我。']],
+['我的 Story 点赞',['L','Like · 欣赏','点赞是夸内容','我给 Story 点个赞，通常是觉得这条好看。'],['F','Flirt · 示好','点赞常带好感','我给 Story 点赞，常常是想让你注意到我。']],
 ['我期待的回复节奏',['Q','Quick · 及时','盼早点回个信','忙的话先回个表情，我就知道你收到了。'],['S','Slow · 随缘','隔天回也 OK','闲聊隔天接着聊也行，急事请直接说。']],
 ['我怎么看收到的赞',['C','Casual · 随意','不靠赞猜关系','你点没点赞，我都不会据此判断我们熟不熟。'],['R','Read · 留意','会留意点赞变化','我会注意到互动变少，有心事希望你直说。']],
 ['我的主页边界',['O','Open · 欢迎考古','欢迎考古','公开的旧帖也欢迎互动，想聊哪条都行。'],['P','Private · 保留','旧帖请轻放','旧帖尽量别连赞，过去的私事等我自己提。']]]
@@ -30,27 +18,26 @@ const names=['随手撒花的在线导游','前排鼓掌的守门员','秒回型
 let answers=[],n=0,book=false
 const box=document.querySelector('article'),foot=document.querySelector('footer'),guide=document.querySelector('#guide')
 function art(d){return `<svg aria-hidden="true" viewBox="0 0 200 119"><g stroke="#282138" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#d1ff88" d="M26 16q1 15 13 16-12 2-13 16-2-14-13-16 11-1 13-16ZM172 73q1 14 13 15-12 1-13 15-2-14-13-15 11-1 13-15Z"/><g transform="rotate(-7 96 64)"><rect x="44" y="26" width="106" height="75" rx="14" fill="#8960f5"/><path d="M45 42l52 36 52-36" fill="#b99dff"/><path d="M49 95l32-28m63 28-31-28" fill="none"/><path d="M80 80v7m30-7v7m-20-2q5 7 10 0" fill="none"/></g><g transform="rotate(9 137 35)"><path d="M114 6h46q12 0 12 12v24q0 11-12 11h-24l-15 12V53h-7q-12 0-12-11V18q0-12 12-12" fill="#fff"/>${['<path d="M137 45l-15-15c-11-13 9-21 15-10 6-11 26-3 15 10Z" fill="#ff799b"/>','<circle cx="137" cy="30" r="16" fill="#dcff92"/><path d="M137 19v12l8 3" fill="none"/>','<circle cx="134" cy="27" r="12" fill="#ff96bc"/><path d="M143 36l10 9"/>','<path d="M117 20h15l5 5h20v17h-40Z" fill="#ffdc79"/>'][d]}</g><path d="M18 69h10m-7 11 9-3" /></g></svg>`}
-function score(a){return dims.map((d,k)=>qs.reduce((s,q,i)=>s+(q[0]===k?(a[i]^(q[4]||0)):0),0))}
+function score(a){
+return dims.map((d,i)=>{
+ const votes=[i,i+4,i+8].map(j=>keys[j][a[j]])
+ const winner=votes[1]===votes[2]?votes[1]:votes[0]
+ return {winner,count:votes.filter(x=>x===winner).length,first:votes[0]}
+})}
 
-const questionsEN=[
-["You tap the heart on a selfie Story from someone you just met. What do you mean?","Great photo! Just wanted to say so.","I hope they notice I’m into them."],
-["A friend sends a funny clip at noon. You reply that evening. How does that feel?","Totally fine. I watch these when I have time.","A bit late. Next time I’ll at least react when I see it."],
-["Someone who always likes your posts skips three in a row. What goes through your mind?","I wonder if we’ve been drifting apart.","They probably missed them. I wouldn’t read into it."],
-["A new mutual likes a travel photo you posted three years ago. Your first thought?","They found that one! I’d love to talk about that trip.","I feel a little exposed. Maybe I should hide my old posts."],
-["You want your crush to get the hint. Would liking several of their Stories in a row do it?","Yes, that’s my way of making a move.","No way. I do that with friends too."],
-["You text “You won’t believe what happened today.” They’re posting but haven’t replied.","I’d love a quick “What happened?” We can talk later.","Posting takes less energy than chatting. Tomorrow’s fine."],
-["Someone who never likes anything suddenly likes a very ordinary post of yours.","They probably just liked the post.","That stands out. I wonder if they want to get closer."],
-["You meet someone for the first time. They bring up a rough patch you posted about two years ago.","Even if it’s public, I’d rather bring it up myself.","If they’re kind about it, I appreciate the interest."],
-["A friend posts a gorgeous night view with a love song. Do you tap the heart?","Of course. It’s a great shot.","I’d hesitate. I usually save hearts like that for a crush."],
-["There’s no rush or deadline. A friend picks up yesterday’s conversation a day later.","We can pick up anytime. No explanation needed.","I’d appreciate a heads-up if they’ll be busy that long."],
-["Someone always likes your group photos but skips your solo shots. What do you think?","I notice the pattern. Maybe they don’t want to look interested.","I wouldn’t judge how they feel by their likes."],
-["A new friend asks if you mind them scrolling all the way back to your first public post.","Go for it! Leave a comment if something catches your eye.","Let’s stick to the recent stuff. I’d rather leave the past alone."]]
+const questionsEN=[["Your crush posts a great selfie on their Story. What do you do?","Like it as usual. I’d do the same for a friend.","Tap the heart. I hope they see my name and get the hint.","Hold back. The more I like them, the less I want to give it away.","Swipe on. I hardly ever like anyone’s Stories.","Skip the heart and reply. I want to start a conversation."],["You send a friend a funny clip. What kind of reply suits you?","Whenever they like, even tomorrow.","A quick emoji when they see it makes my day.","I’d rather wait until they can watch and discuss it.","No reply needed here. I only want speed when making plans."],["A regular liker skips three of your posts in a row. Your reaction?","I wonder if we’re drifting apart.","They probably missed them. No big deal.","It stings a little, but I wouldn’t draw conclusions.","Depends who it is. I only wonder if they matter to me."],["A new mutual likes a travel photo from three years ago. First thought?","They found that one! I’d love to talk about that trip.","I feel exposed. Maybe I should hide old posts.","Browsing is fine. The notification feels awkward.","Travel photos are fine. Personal memories are different."],["Your crush posts several Stories. One features a song you love. What now?","Reply “You listen to this too?” It’s a perfect opener.","Like that one so they notice our shared taste.","Play the song on my own. I usually just watch.","Like whatever I enjoy. No hidden message.","Resist the urge. I don’t want them to know how closely I follow them."],["You text “You won’t believe what happened.” They’re posting but haven’t replied.","I’d like a quick “What happened?” We can talk later.","Posting takes less energy than chatting. Tomorrow’s fine.","I’d rather wait until they can hear the whole story.","It depends how serious it is. I’ll say if I need support now."],["Someone who almost never likes posts likes one of yours out of the blue.","They probably liked the content.","I wonder if they want to get closer.","I’m pleased, but I won’t try to decode it.","If it’s my crush, I might reread that notification a few times."],["Someone you just met brings up a tough time you posted about two years ago.","I’d prefer new friends not to scroll that far back.","I appreciate the interest if they’re kind about it.","Old hobbies are fine. I’d rather bring up personal matters myself.","They can read it. I just don’t need to hear that they did."],["A friend jokes “I can tell who you like from your likes.” Are they right?","Quite the opposite. I hide my crush by holding back.","Good luck. I barely leave any likes.","Look at who I start chats with instead.","They can tell what I enjoy, not who I like.","Maybe! I make a point of liking my crush’s posts."],["A friend picks up yesterday’s chat a day later. Which feels most like you?","Pick it up anytime. No explanation needed.","Fine for small talk. Please don’t leave plans hanging.","I’d appreciate a quick heads-up that they’re busy.","A thoughtful reply is worth the wait."],["Someone likes your group photos but skips your solo shots.","I wonder if they’re avoiding giving the wrong impression.","I rarely notice patterns like that.","I’d only read into it if there was already a spark.","I’d feel a little self-conscious but wouldn’t guess why."],["A new friend wants to read your feed from the very beginning. What do you say?","Go ahead! Comment if you find something fun.","Feel free to browse. Just spare me the stream of notifications.","Let’s stick to recent posts and leave the past alone.","Start with hobbies. Ask before bringing up anything personal."]]
 const dimsEN=[
 ["When I like a Story",["L","Like","Likes are compliments","A heart usually means I liked what you posted."],["F","Flirt","Hearts can be hints","A heart is often my way of getting your attention."]],
 ["How soon I like a reply",["Q","Quick","Quick replies welcome","If you’re busy, even an emoji lets me know you saw my message."],["S","Slow","Next-day replies are fine","Casual chats can wait a day. Tell me if it’s urgent."]],
 ["How I read likes",["C","Casual","I don’t track likes","I don’t measure how close we are by what you like."],["R","Read","I notice changes","I notice when we interact less. If something’s up, I’d love to hear it directly."]],
 ["My older posts",["O","Open","Old posts welcome","Feel free to comment on old posts. I’m happy to chat about them."],["P","Private","Go easy on old posts","Please don’t like a bunch of old posts at once. Let me bring up personal memories first."]]]
 const namesEN=["The Friendly Tour Guide","The Front-Row Fan","The Quick-Reply Detective","The Online Introvert","The Wandering Fan","The Quiet Scroller","The Off-Duty Detective","The Silent Observer","The Upfront Flirt","The Fleeting Flirt","The Signal Tower","The Private Broadcaster","The Message in a Bottle","The Shy Messenger","The Long-Range Romantic","The Midnight Radio"]
+const extras=[
+[['H','越喜欢越不敢赞','我会刻意藏起好感。没点赞，有时是怕被看出来。','I hide my crush','Sometimes I hold back precisely because I like someone.'],['N','习惯默默看','我平常就很少点赞，别用点赞记录猜我的心意。','Mostly a viewer','I rarely like posts in general. My likes won’t tell you who I like.'],['D','更爱直接聊','比起点颗心，我更愿意找个话题跟你聊。','I’d rather chat','I’d rather start a conversation than leave a heart.']],
+[['B','想等认真回复','等你有空好好聊，我不急着要一个表情。','Thoughtful over fast','I’m happy to wait until you can give the conversation your attention.'],['T','急事请快回','闲聊随缘，约时间或有急事时请尽快回。','Timing depends','Take your time with small talk. Please be quick with plans or urgent messages.']],
+[['M','在意但不猜','点赞会影响我的心情，但我不会用它判断你的心意。','I feel it, no guessing','Likes affect my mood, but I won’t assume what they mean.'],['K','看是谁点的','只有特别在意的人，才会让我留意点赞的细节。','It depends who','I only notice the little things when it’s someone special.']],
+[['V','欢迎静静考古','旧帖可以看，尽量别点赞或特意提起。','Browse quietly','Feel free to scroll back. I’d prefer no likes or mentions on old posts.'],['A','私事先问我','旧兴趣随便聊，私人往事请先问我愿不愿意提。','Ask about personal posts','Old hobbies are fair game. Ask before bringing up personal history.']]]
+extras.forEach((group,i)=>group.forEach(([c,z,p,e,t])=>{dims[i].push([c,'',z,p]);dimsEN[i].push([c,'',e,t])}))
 let en=false,friend='',compared=false
 const tr=(zh,eng)=>en?eng:zh
 function language(next){
@@ -68,21 +55,23 @@ function render(){
  document.querySelector('header p').textContent=tr('12 道情境题，生成你的社交媒体互动说明书','12 questions to decode your social media habits')
  guide.textContent=book?tr('返回 ↩','Back ↩'):tr('类型速查 ↗','Guide ↗')
  if(book){
- box.innerHTML='<h2>'+tr('四个字母怎么读？','How to read your code')+'</h2>'+tr('按顺序每行选一边，就能读懂 16 种组合。','Pick one letter from each pair, in order. There are 16 possible combinations.')+(en?dimsEN:dims).map(d=>'<section><b>'+d[0]+'</b>'+d.slice(1).map(x=>'<p>'+x[0]+' · '+x[2]+'</p>').join('')+'</section>').join('')+'<button class="primary" onclick="guide.click()">'+tr('返回','Back')+'</button>';foot.innerHTML='';return}
+ box.innerHTML='<h2>'+tr('四个字母怎么读？','How to read your code')+'</h2>'+tr('每个维度选一个字母，按顺序组成你的互动代码。','Choose one letter per section, in order.')+(en?dimsEN:dims).map(d=>'<section><b>'+d[0]+'</b>'+d.slice(1).map(x=>'<p>'+x[0]+' · '+x[2]+'</p>').join('')+'</section>').join('')+'<button class="primary" onclick="guide.click()">'+tr('返回','Back')+'</button>';foot.innerHTML='';return}
  foot.innerHTML='<button onclick="back()" '+(!n?'disabled':'')+'>← '+tr('上一题','Back')+'</button><span>'+tr('仅在本页计算 · 趣味自测','Just for fun · Scored on device')+'</span>'
  if(n===12)return result()
-let q=en?[qs[n][0],...questionsEN[n]]:qs[n];box.innerHTML='<div class="row"><small>Q '+String(n+1).padStart(2,'0')+' / 12</small><div class="meter">'+qs.map((_,i)=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div></div>'+art(q[0])+'<h2>'+q[1]+'</h2>'+[0,1].map(i=>'<button class="choice '+(answers[n]===i?'sel':'')+'" onclick="pick('+i+')"><b>'+'AB'[i]+'</b>'+q[i+2]+'</button>').join('')
+let q=en?[qs[n][0],...questionsEN[n]]:qs[n];box.innerHTML='<div class="row"><small>Q '+String(n+1).padStart(2,'0')+' / 12</small><div class="meter">'+qs.map((_,i)=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div></div>'+art(q[0])+'<h2>'+q[1]+'</h2>'+Array.from(keys[n],(_,i)=>'<button class="choice '+(answers[n]===i?'sel':'')+'" onclick="pick('+i+')"><b>'+'ABCDE'[i]+'</b>'+q[i+2]+'</button>').join('')
 }
 function pick(i){answers[n++]=i;render();scrollTo(0,0)}
 function back(){if(n)n--;render();scrollTo(0,0)}
 guide.onclick=()=>{book=!book;render();scrollTo(0,0)}
 
 function result(){
-const data=en?dimsEN:dims,s=score(answers),bits=s.map(x=>+(x>=2)),rows=data.map((d,i)=>d[bits[i]+1]),code=rows.map(x=>x[0]).join(''),bio=code+' | '+rows.map(x=>x[2]).join(' · ')
-box.innerHTML=`<small>MY SNS CODE</small><div class="code">${code}</div><h2>${(en?namesEN:names)[parseInt(bits.join(''),2)]}</h2>
+const data=en?dimsEN:dims,s=score(answers),rows=data.map((d,i)=>d.slice(1).find(r=>r[0]===s[i].winner)),code=rows.map(x=>x[0]).join(''),bio=code+' | '+rows.map(x=>x[2]).join(' · ')
+const classic=rows.map((r,i)=>data[i].indexOf(r)-1).join('')
+const title=/^[01]+$/.test(classic)?(en?namesEN:names)[parseInt(classic,2)]:tr(['随手点赞派','心动直球派','偷偷心动派','安静围观派','聊天开场派'],['The Casual Liker','The Flirt','The Secret Admirer','The Quiet Viewer','The Conversation Starter'])[data[0].indexOf(rows[0])-1]
+box.innerHTML=`<small>MY SNS CODE</small><div class="code">${code}</div><h2>${title}</h2>
 <p class="bio">${bio}</p><button class="primary" id="copy">${tr('复制到 Bio','Copy bio')}</button>
-<h3>${tr('和我网上冲浪，请看这里','How to read me online')}</h3>${rows.map((x,i)=>'<section><div class="row"><b>'+x[0]+' · '+data[i][0]+'</b><small>'+Math.max(3-s[i],s[i])+'/3</small></div><p>'+x[3]+'</p></section>').join('')}
-<details><summary>${tr('怎么算的？','How is this scored?')}</summary>${tr('每项三道题，至少两次选中同一倾向就取对应字母。2/3 表示有例外，3/3 表示三次一致。只描述你的偏好，不能用来断定别人喜欢谁。','Each letter comes from three questions. Two matching answers set your preference. Three mean you were consistent across all three scenarios. Your code describes your habits. It can’t tell you who has a crush on whom.')}</details>
+<h3>${tr('和我网上冲浪，请看这里','How to read me online')}</h3>${rows.map((x,i)=>'<section><div class="row"><b>'+x[0]+' · '+data[i][0]+'</b><small>'+s[i].count+'/3</small></div><p>'+x[3]+'</p></section>').join('')}
+<details><summary>${tr('怎么算的？','How is this scored?')}</summary>${tr('每项三题，取出现最多的倾向。三种答案各一次时，代码采用该项第一题的选择，标为 1/3。只描述互动偏好，不能判断别人喜欢谁。','Each letter reflects the most common preference across three questions. If all three differ, the first answer in that category breaks the tie (1/3). These are preferences, not proof of attraction.')}</details>
 <h3>${tr('和朋友对一下暗号','Compare with a friend')}</h3><form class="row"><input aria-label="${tr('朋友的四字母代码','Friend’s four-letter code')}" placeholder="${tr('例如 FQRP','e.g. FQRP')}" maxlength="4" required><button class="compare">${tr('看看误会点','Compare')}</button></form><div id="tips" aria-live="polite"></div>`
 box.querySelector('#copy').onclick=async e=>{let btn=e.currentTarget;try{await navigator.clipboard.writeText(bio);btn.textContent=tr('已复制 ✓','Copied ✓')}catch{let r=document.createRange();r.selectNodeContents(box.querySelector('.bio'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent=tr('请长按上方文字复制','Press and hold the bio to copy')}}
 const input=box.querySelector('input'),t=box.querySelector('#tips')
@@ -90,13 +79,11 @@ input.value=friend
 input.oninput=()=>{friend=input.value;compared=false;t.textContent=''}
 function compare(){
  let v=friend.trim().toUpperCase()
- if(!/^[LF][QS][CR][OP]$/.test(v)){t.textContent=tr('请按顺序输入 L/F、Q/S、C/R、O/P 各一个字母。','Choose one letter from each pair in order — L/F, Q/S, C/R, O/P.');return}
- let tips=en?[
- bits[0]?'They may miss your hint. Try adding “Want to hang out, just us?”':'They might read your casual heart as flirting. Ask before assuming what theirs means.',
- bits[1]?'They like quick replies. Try “Saw this, I’ll reply later!”':'They’re fine with slower chats. If you need a quick answer, tell them when you need it.',
- bits[2]?'You notice fewer likes. They might not. If you’re wondering about the friendship, check in directly.':'They notice changes in your likes. If you’ve been offline lately, you could mention it.',
- bits[3]?'They welcome comments on old posts. If you prefer to leave yours alone, say “Ask me instead of digging through my feed.”':'You welcome comments on old posts. They prefer more privacy. Try starting with a recent one.'
- ]:['你们给心的含义不同。'+(bits[0]?'你想示好时，最好再说一句「想和你单独出去玩」。':'你的随手赞可能被当成示好。对方的赞也可以先聊聊再判断。'),bits[1]?'对方更期待及时回应。忙时可以说「看到了，晚点聊」。':'对方接受慢聊。需要及时答复时，直接说最晚几点想收到回复。',bits[2]?'你会留意少了的赞，对方可能没意识到。想确认关系时，直接问近况。':'对方会留意互动变化。最近少上线，可以随口告诉 TA。',bits[3]?'对方欢迎考古，你更想保留过去。可以提前说「旧帖别挖啦，直接问我吧」。':'你欢迎考古，对方更在意边界。先从近期动态聊起。']
+ if(!/^[LFHND][QSBT][CRMK][OPVA]$/.test(v)){t.textContent=tr('请按顺序输入 L/F/H/N/D、Q/S/B/T、C/R/M/K、O/P/V/A 各一个字母。','Choose one letter from each group in order — L/F/H/N/D, Q/S/B/T, C/R/M/K, O/P/V/A.');return}
+ const tips=data.map((d,i)=>{
+ const other=d.slice(1).find(x=>x[0]===v[i])
+ return '<b>'+d[0]+'</b><br>'+tr('你','You')+' · '+rows[i][2]+'<br>'+tr('对方','Them')+' · '+other[2]+'<br>'+tr(['别用一个赞或一次沉默猜心意，试着聊聊这条动态。','要约时间就说清楚什么时候需要回复。','如果感觉疏远了，可以直接问问对方近况。','翻旧帖前，先问问对方介不介意互动。'],['A heart or silence can mean different things. Try talking about the post.','When making plans, say when you need an answer.','If you feel distant, check in directly.','Ask before interacting with older posts.'])[i]
+ })
  t.innerHTML=tips.map((x,i)=>v[i]===code[i]?'':'<p>'+x+'</p>').join('')||'<p>'+tr('四项都同频！具体到某个赞，还是问本人才准。','All four letters match! Only your friend knows what a particular like meant.')+'</p>'
 }
 box.querySelector('form').onsubmit=e=>{e.preventDefault();compared=true;compare();t.scrollIntoView({block:'nearest'})}
